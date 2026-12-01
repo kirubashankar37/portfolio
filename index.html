@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER VERA — Independent Creative Digital Studio</title>
+  <meta name="description" content="We turn ideas into digital experiences through strategy, design, technology, and content." />
+
+  <!-- Editorial & Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: '#EDE6DC',
+            sand: '#DFD4C4',
+            caramel: '#B5835A',
+            espresso: '#231A14',
+            obsidian: '#120E0B',
+            offwhite: '#F9F6F1',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-beige: #EDE6DC;
+      --bg-sand: #DFD4C4;
+      --accent-caramel: #B5835A;
+      --ink-espresso: #231A14;
+      --ink-obsidian: #120E0B;
+      --surface-offwhite: #F9F6F1;
+      --hairline-dark: rgba(35, 26, 20, 0.14);
+      --hairline-light: rgba(249, 246, 241, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-beige);
+      color: var(--ink-espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #231A14;
+      color: #F9F6F1;
+    }
+
+    .editorial-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #B5835A;
+      mix-blend-mode: difference;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.3s ease,
+                  opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F9F6F1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+    #custom-cursor.cursor-active {
+      opacity: 1;
+    }
+
+    #custom-cursor.cursor-expanded {
+      width: 78px;
+      height: 78px;
+      mix-blend-mode: normal;
+      background-color: #231A14;
+      border: 1px solid rgba(249, 246, 241, 0.25);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #custom-cursor {
+        display: none !important;
+      }
+    }
+
+    .hero-line-wrap {
+      overflow: hidden;
+      display: block;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      animation: heroLineReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-delay-1 { animation-delay: 0.12s; }
+    .hero-delay-2 { animation-delay: 0.26s; }
+    .hero-delay-3 { animation-delay: 0.42s; }
+    .hero-delay-4 { animation-delay: 0.56s; }
+
+    @keyframes heroLineReveal {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .laptop-chassis {
+      background: linear-gradient(145deg, #2b2420 0%, #14100e 100%);
+      border-radius: 18px 18px 4px 4px;
+      padding: 11px 11px 16px 11px;
+      box-shadow:
+        0 35px 70px -15px rgba(18, 14, 11, 0.38),
+        0 12px 24px -8px rgba(35, 26, 20, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .laptop-chassis {
+        border-radius: 22px 22px 6px 6px;
+        padding: 14px 14px 20px 14px;
+      }
+    }
+
+    .laptop-base {
+      height: 14px;
+      background: linear-gradient(180deg, #d7cec2 0%, #b7ab9c 65%, #8f8375 100%);
+      border-radius: 2px 2px 14px 14px;
+      margin: 0 -4.5%;
+      position: relative;
+      box-shadow: 0 22px 35px -8px rgba(18, 14, 11, 0.32);
+    }
+
+    .laptop-notch {
+      width: 14%;
+      height: 5px;
+      background: #9f9384;
+      border-radius: 0 0 6px 6px;
+      margin: 0 auto;
+    }
+
+    .service-row {
+      transition: background-color 0.45s ease, padding-left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-row:hover,
+    .service-row.is-active {
+      background-color: rgba(35, 26, 20, 0.035);
+    }
+  </style>
+</head>
+<body class="bg-beige text-espresso selection:bg-espresso selection:text-offwhite">
+
+  <div class="editorial-grain" aria-hidden="true"></div>
+
+  <div id="custom-cursor" aria-hidden="true">
+    <span id="cursor-label"></span>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL FLOATING NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-5 sm:px-8 lg:px-14">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+        <span class="w-8 h-8 border border-espresso/40 flex items-center justify-center font-serif italic text-base tracking-tighter group-hover:bg-espresso group-hover:text-offwhite transition-colors duration-300" data-brand-monogram>
+          AV
+        </span>
+        <span class="font-sans text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-espresso" data-brand-name>
+          ATELIER VERA
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-9 text-[13px] tracking-[0.06em] uppercase text-espresso/80">
+        <a href="#home" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-espresso hover:after:w-full after:transition-all after:duration-300">Home</a>
+        <a href="#services" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-espresso hover:after:w-full after:transition-all after:duration-300">Services</a>
+        <a href="#contact" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-espresso hover:after:w-full after:transition-all after:duration-300">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="magnetic-btn inline-flex items-center gap-2 rounded-full bg-espresso text-offwhite px-5 py-2.5 text-xs tracking-[0.12em] uppercase font-medium hover:bg-caramel transition-colors duration-300">
+          <span>Let's Talk</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden w-10 h-10 border border-espresso/25 flex flex-col items-center justify-center gap-1.5 text-espresso">
+          <span class="w-4 h-[1px] bg-espresso transition-transform duration-300" id="bar-1"></span>
+          <span class="w-4 h-[1px] bg-espresso transition-transform duration-300" id="bar-2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-0 z-40 bg-obsidian text-offwhite flex flex-col justify-between px-7 pt-28 pb-10 translate-y-[-100%] transition-transform duration-500 ease-out md:hidden">
+    <div class="space-y-4">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-caramel">Navigation</p>
+      <nav class="flex flex-col space-y-3 font-serif text-5xl font-light">
+        <a href="#home" class="mobile-nav-link hover:italic hover:text-caramel transition-all">Home</a>
+        <a href="#services" class="mobile-nav-link hover:italic hover:text-caramel transition-all">Services</a>
+        <a href="#contact" class="mobile-nav-link hover:italic hover:text-caramel transition-all">Contact</a>
+      </nav>
+    </div>
+
+    <div class="border-t border-offwhite/15 pt-6 flex flex-col gap-3 text-xs text-offwhite/70">
+      <p class="uppercase tracking-[0.18em] text-caramel">Independent Creative Digital Studio</p>
+      <p data-contact-email-text>hello@yourstudio.com</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section id="home" class="relative min-h-screen pt-28 sm:pt-32 pb-6 sm:pb-10 px-5 sm:px-8 lg:px-14 flex flex-col justify-between overflow-hidden bg-beige">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-[-10%] w-[52vw] h-[52vw] rounded-full bg-offwhite/45 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute top-[28%] left-[-8%] w-[38vw] h-[38vw] rounded-full bg-sand/70 blur-3xl"></div>
+
+      <div class="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col items-center text-center">
+        <div class="hero-line-wrap mb-6 sm:mb-7">
+          <div class="hero-line hero-delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-espresso/20 bg-offwhite/50 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-caramel animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-espresso/85">
+              Independent Creative Digital Studio
+            </span>
+          </div>
+        </div>
+
+        <h1 class="font-serif font-light text-[clamp(2.85rem,7.2vw,6.8rem)] leading-[0.96] tracking-[-0.025em] text-espresso max-w-5xl">
+          <span class="hero-line-wrap">
+            <span class="hero-line hero-delay-1">We make brands</span>
+          </span>
+          <span class="hero-line-wrap">
+            <span class="hero-line hero-delay-2 italic font-normal text-espresso">impossible to ignore.</span>
+          </span>
+        </h1>
+
+        <div class="hero-line-wrap mt-6 sm:mt-7 max-w-xl">
+          <p class="hero-line hero-delay-3 text-sm sm:text-base md:text-[17px] leading-relaxed text-espresso/75 font-light">
+            We turn ideas into digital experiences through strategy, design, technology, and content.
+          </p>
+        </div>
+
+        <div class="hero-line-wrap mt-8 sm:mt-9">
+          <div class="hero-line hero-delay-4 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+            <a href="#services" class="magnetic-btn rounded-full bg-espresso text-offwhite px-7 py-3.5 text-xs sm:text-[13px] uppercase tracking-[0.14em] font-medium hover:bg-obsidian transition-colors duration-300 shadow-sm">
+              Explore Services
+            </a>
+            <a href="#contact" class="magnetic-btn rounded-full border border-espresso/35 bg-transparent text-espresso px-7 py-3.5 text-xs sm:text-[13px] uppercase tracking-[0.14em] font-medium hover:bg-espresso hover:text-offwhite transition-colors duration-300">
+              Let's Create Together
+            </a>
+          </div>
+        </div>
+
+        <div class="relative w-full max-w-[860px] mx-auto mt-10 sm:mt-14 z-20 reveal-up is-visible" data-cursor="Showcase">
+          <div aria-hidden="true" class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[88%] h-12 bg-espresso/25 blur-2xl rounded-full"></div>
+
+          <div class="laptop-chassis">
+            <div class="w-1.5 h-1.5 rounded-full bg-white/20 mx-auto mb-2"></div>
+
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-obsidian rounded-[6px] border border-white/10">
+              <img
+                id="hero-screen-img"
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+                alt="Cinematic brand experience preview on studio laptop"
+                class="w-full h-full object-cover opacity-80 transition-all duration-1000 scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/25 to-obsidian/35"></div>
+
+              <div class="absolute top-3 sm:top-5 left-4 sm:left-7 right-4 sm:right-7 flex items-center justify-between text-offwhite/85 text-[10px] sm:text-xs">
+                <span class="font-mono tracking-[0.2em] uppercase" data-brand-name>ATELIER VERA</span>
+                <div class="flex items-center gap-2">
+                  <span class="hidden sm:inline font-mono text-[10px] text-offwhite/60">EDITION 2026</span>
+                  <span class="px-2.5 py-0.5 rounded-full border border-offwhite/25 text-[9px] uppercase tracking-widest bg-obsidian/40 backdrop-blur-sm">
+                    Selected Reel
+                  </span>
+                </div>
+              </div>
+
+              <div class="absolute bottom-4 sm:bottom-8 left-4 sm:left-7 right-4 sm:right-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left">
+                <div>
+                  <p id="hero-screen-tag" class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-caramel mb-1">
+                    01 / ARCHITECTURE & DIGITAL FLAGSHIP
+                  </p>
+                  <h2 id="hero-screen-title" class="font-serif text-xl sm:text-3xl md:text-4xl text-offwhite font-light leading-tight">
+                    Maison Solis — Spatial Commerce
+                  </h2>
+                </div>
+
+                <div class="flex items-center gap-1.5 self-start sm:self-end">
+                  <button type="button" data-hero-slide="0" aria-label="Preview slide 1" class="hero-slide-dot w-6 h-1.5 rounded-full bg-offwhite transition-all"></button>
+                  <button type="button" data-hero-slide="1" aria-label="Preview slide 2" class="hero-slide-dot w-2.5 h-1.5 rounded-full bg-offwhite/35 hover:bg-offwhite/70 transition-all"></button>
+                  <button type="button" data-hero-slide="2" aria-label="Preview slide 3" class="hero-slide-dot w-2.5 h-1.5 rounded-full bg-offwhite/35 hover:bg-offwhite/70 transition-all"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="laptop-base">
+            <div class="laptop-notch"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-30 -mt-5 sm:-mt-10 md:-mt-14 lg:-mt-16 pointer-events-none select-none overflow-hidden">
+        <p
+          data-brand-name
+          class="font-serif font-normal uppercase text-center text-[12.2vw] leading-[0.84] tracking-[-0.03em] text-espresso/95 whitespace-nowrap"
+        >
+          ATELIER VERA
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICES SECTION
+    ========================================================== -->
+    <section id="services" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-14 bg-offwhite border-t border-espresso/10">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-14 sm:pb-16 border-b border-espresso/15 reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-caramel block mb-3">
+              (01) — Capabilities
+            </span>
+            <h2 class="font-serif font-light text-4xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.02em] text-espresso max-w-3xl">
+              Everything your brand <span class="italic font-normal">needs to grow.</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-espresso/70 max-w-md leading-relaxed">
+            Five integrated disciplines crafted under one roof—built to move audiences from first glance to lasting loyalty.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 items-start">
+          <div class="hidden lg:block lg:col-span-5 sticky top-28">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-sand border border-espresso/15">
+              <img
+                id="service-preview-img"
+                src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=85"
+                alt="Service editorial visual"
+                class="w-full h-full object-cover transition-all duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-offwhite">
+                <div>
+                  <span id="service-preview-num" class="font-mono text-xs tracking-[0.2em] text-caramel block mb-1">01</span>
+                  <p id="service-preview-caption" class="font-serif italic text-2xl">Digital Marketing</p>
+                </div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-offwhite/75">Studio Discipline</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="services-list" class="lg:col-span-7 divide-y divide-espresso/15 border-b border-espresso/15"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION
+    ========================================================== -->
+    <section id="contact" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-14 bg-sand/75 border-t border-espresso/15">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+        <div class="lg:col-span-5 flex flex-col justify-between reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-caramel block mb-4">
+              (02) — Start a Conversation
+            </span>
+            <h2 class="font-serif font-light text-4xl sm:text-6xl lg:text-[4.35rem] leading-[0.96] tracking-[-0.02em] text-espresso mb-6">
+              Have an idea? <span class="italic font-normal block">Let's make it real.</span>
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed text-espresso/75 max-w-md">
+              Whether you're building a brand, launching a website, creating content, or looking for your next big idea — let's talk.
+            </p>
+          </div>
+
+          <div class="mt-12 pt-8 border-t border-espresso/15 space-y-5">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/55 block mb-1">Email</span>
+              <a id="contact-email-link" href="mailto:hello@yourstudio.com" class="font-serif text-2xl text-espresso hover:text-caramel transition-colors">
+                hello@yourstudio.com
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/55 block mb-1">Instagram</span>
+                <a id="contact-ig-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-sm text-espresso hover:text-caramel transition-colors">
+                  @yourstudio ↗
+                </a>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/55 block mb-1">LinkedIn</span>
+                <a id="contact-li-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sm text-espresso hover:text-caramel transition-colors">
+                  /company/yourstudio ↗
+                </a>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/55 block mb-1">WhatsApp</span>
+                <a id="contact-wa-link" href="https://wa.me/0000000000" target="_blank" rel="noopener noreferrer" class="text-sm text-espresso hover:text-caramel transition-colors">
+                  +00 000 000 0000 ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-offwhite p-7 sm:p-11 lg:p-14 border border-espresso/15 reveal-up">
+          <form id="project-form" class="space-y-7" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+              <div>
+                <label for="field-name" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-espresso/70 mb-2">
+                  Your Name *
+                </label>
+                <input
+                  id="field-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Alex Mercer"
+                  class="w-full bg-transparent border-b border-espresso/25 py-3 text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-espresso transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="field-email" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-espresso/70 mb-2">
+                  Email Address *
+                </label>
+                <input
+                  id="field-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="alex@company.com"
+                  class="w-full bg-transparent border-b border-espresso/25 py-3 text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-espresso transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+              <div>
+                <label for="field-company" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-espresso/70 mb-2">
+                  Company / Brand Name
+                </label>
+                <input
+                  id="field-company"
+                  name="company"
+                  type="text"
+                  placeholder="Your Brand"
+                  class="w-full bg-transparent border-b border-espresso/25 py-3 text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-espresso transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="field-service" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-espresso/70 mb-2">
+                  Service Required *
+                </label>
+                <select
+                  id="field-service"
+                  name="service"
+                  required
+                  class="w-full bg-transparent border-b border-espresso/25 py-3 text-espresso focus:outline-none focus:border-espresso transition-colors"
+                >
+                  <option value="Website Development">Website Development</option>
+                  <option value="Branding & Creative Design">Branding & Creative Design</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="Reels & Video Production">Reels & Video Production</option>
+                  <option value="App Development">App Development</option>
+                  <option value="Full-Service Creative Partner">Full-Service Creative Partner</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="field-details" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-espresso/70 mb-2">
+                Project Details *
+              </label>
+              <textarea
+                id="field-details"
+                name="details"
+                rows="4"
+                required
+                placeholder="Tell us about your goals, timeline, and what we're building together..."
+                class="w-full bg-transparent border-b border-espresso/25 py-3 text-espresso placeholder:text-espresso/35 focus:outline-none focus:border-espresso transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div id="form-feedback" class="hidden p-4 border border-espresso/20 bg-beige/70 text-sm text-espresso"></div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button type="submit" class="magnetic-btn inline-flex items-center justify-center gap-3 rounded-full bg-espresso text-offwhite px-8 py-4 text-xs uppercase tracking-[0.16em] font-medium hover:bg-caramel transition-colors duration-300">
+                <span>Start a Project</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <span class="font-mono text-[11px] text-espresso/55">
+                Typical response within 24 hours.
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MINIMAL DARK FOOTER
+  ========================================================== -->
+  <footer class="bg-obsidian text-offwhite pt-20 pb-12 px-5 sm:px-8 lg:px-14 border-t border-offwhite/10">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-offwhite/15">
+        <div class="md:col-span-5 space-y-4">
+          <a href="#home" class="inline-flex items-center gap-3">
+            <span class="w-8 h-8 border border-offwhite/35 flex items-center justify-center font-serif italic text-base" data-brand-monogram>
+              AV
+            </span>
+            <span class="font-sans text-sm font-medium tracking-[0.22em] uppercase" data-brand-name>
+              ATELIER VERA
+            </span>
+          </a>
+          <p class="text-sm text-offwhite/60 max-w-sm leading-relaxed">
+            An independent creative digital studio crafting brands, websites, applications, and cinematic content that refuse to blend in.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-caramel">Navigation</p>
+          <ul class="space-y-2 text-sm text-offwhite/75">
+            <li><a href="#home" class="hover:text-offwhite transition-colors">Home</a></li>
+            <li><a href="#services" class="hover:text-offwhite transition-colors">Services</a></li>
+            <li><a href="#contact" class="hover:text-offwhite transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-caramel">Services</p>
+          <ul class="space-y-2 text-sm text-offwhite/75">
+            <li><a href="#services" class="hover:text-offwhite transition-colors">Digital Marketing</a></li>
+            <li><a href="#services" class="hover:text-offwhite transition-colors">Website Development</a></li>
+            <li><a href="#services" class="hover:text-offwhite transition-colors">App Development</a></li>
+            <li><a href="#services" class="hover:text-offwhite transition-colors">Reels & Video Production</a></li>
+            <li><a href="#services" class="hover:text-offwhite transition-colors">Branding & Creative Design</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-caramel">Social</p>
+          <ul class="space-y-2 text-sm text-offwhite/75">
+            <li><a id="footer-ig" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">Instagram ↗</a></li>
+            <li><a id="footer-li" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">LinkedIn ↗</a></li>
+            <li><a id="footer-wa" href="https://wa.me/0000000000" target="_blank" rel="noopener noreferrer" class="hover:text-offwhite transition-colors">WhatsApp ↗</a></li>
+            <li><a id="footer-em" href="mailto:hello@yourstudio.com" class="hover:text-offwhite transition-colors">Email ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-offwhite/50">
+        <p>© <span id="current-year">2026</span> <span data-brand-name>ATELIER VERA</span>. All rights reserved.</p>
+        <p class="font-serif italic text-sm text-sand/85">Made with creativity.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CENTRALIZED STUDIO CONFIGURATION & INTERACTIVE ENGINE
+  ========================================================== -->
+  <script>
+    const STUDIO_CONFIG = {
+      companyName: "GENZI TECH",
+      monogram: "GT",
+      contact: {
+        email: "hello@yourstudio.com",
+        instagramHandle: "@yourstudio",
+        instagramUrl: "https://instagram.com",
+        linkedinHandle: "/company/yourstudio",
+        linkedinUrl: "https://linkedin.com",
+        whatsappDisplay: "+00 000 000 0000",
+        whatsappUrl: "https://wa.me/0000000000"
+      },
+
+      heroSlides: [
+        {
+          tag: "01 / ARCHITECTURE & DIGITAL FLAGSHIP",
+          title: "Maison Solis — Spatial Commerce",
+          image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+        },
+        {
+          tag: "02 / BRAND IDENTITY & CAMPAIGN FILM",
+          title: "Kanso Botanicals — Sensory Launch",
+          image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85"
+        },
+        {
+          tag: "03 / MOBILE PRODUCT & DESIGN SYSTEM",
+          title: "Veloce Studio — Editorial App",
+          image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
+        }
+      ],
+
+      services: [
+        {
+          number: "01",
+          title: "Digital Marketing",
+          description: "We help brands reach the right people, build attention, and turn audiences into customers.",
+          image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=85",
+          tags: ["Paid Growth", "Content Strategy", "Conversion Funnels"]
+        },
+        {
+          number: "02",
+          title: "Website Development",
+          description: "We create beautiful, fast, modern websites that turn visitors into customers.",
+          image: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=85",
+          tags: ["Editorial Web Design", "Custom Engineering", "E-Commerce"]
+        },
+        {
+          number: "03",
+          title: "App Development",
+          description: "We design and build smart mobile and digital experiences that simplify everyday interactions.",
+          image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85",
+          tags: ["iOS & Android", "UI/UX Systems", "Product Prototyping"]
+        },
+        {
+          number: "04",
+          title: "Reels & Video Production",
+          description: "We create scroll-stopping reels, cinematic videos, and short-form content designed to capture attention.",
+          image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85",
+          tags: ["Brand Reels", "Commercial Direction", "Color & Sound"]
+        },
+        {
+          number: "05",
+          title: "Branding & Creative Design",
+          description: "We build visual identities that make businesses memorable.",
+          image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=85",
+          tags: ["Visual Identity", "Art Direction", "Packaging & Guidelines"]
+        }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-brand-name]").forEach(el => {
+        el.textContent = STUDIO_CONFIG.companyName;
+      });
+      document.querySelectorAll("[data-brand-monogram]").forEach(el => {
+        el.textContent = STUDIO_CONFIG.monogram;
+      });
+
+      const emailLink = document.getElementById("contact-email-link");
+      const footerEmail = document.getElementById("footer-em");
+      if (emailLink) {
+        emailLink.textContent = STUDIO_CONFIG.contact.email;
+        emailLink.href = `mailto:${STUDIO_CONFIG.contact.email}`;
+      }
+      if (footerEmail) footerEmail.href = `mailto:${STUDIO_CONFIG.contact.email}`;
+      document.querySelectorAll("[data-contact-email-text]").forEach(el => {
+        el.textContent = STUDIO_CONFIG.contact.email;
+      });
+
+      const igLink = document.getElementById("contact-ig-link");
+      const footerIg = document.getElementById("footer-ig");
+      if (igLink) {
+        igLink.textContent = `${STUDIO_CONFIG.contact.instagramHandle} ↗`;
+        igLink.href = STUDIO_CONFIG.contact.instagramUrl;
+      }
+      if (footerIg) footerIg.href = STUDIO_CONFIG.contact.instagramUrl;
+
+      const liLink = document.getElementById("contact-li-link");
+      const footerLi = document.getElementById("footer-li");
+      if (liLink) {
+        liLink.textContent = `${STUDIO_CONFIG.contact.linkedinHandle} ↗`;
+        liLink.href = STUDIO_CONFIG.contact.linkedinUrl;
+      }
+      if (footerLi) footerLi.href = STUDIO_CONFIG.contact.linkedinUrl;
+
+      const waLink = document.getElementById("contact-wa-link");
+      const footerWa = document.getElementById("footer-wa");
+      if (waLink) {
+        waLink.textContent = `${STUDIO_CONFIG.contact.whatsappDisplay} ↗`;
+        waLink.href = STUDIO_CONFIG.contact.whatsappUrl;
+      }
+      if (footerWa) footerWa.href = STUDIO_CONFIG.contact.whatsappUrl;
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      const navbar = document.getElementById("navbar");
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const bar1 = document.getElementById("bar-1");
+      const bar2 = document.getElementById("bar-2");
+      let menuOpen = false;
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 36) {
+          navbar.classList.add("bg-beige/85", "backdrop-blur-md", "border-b", "border-espresso/12", "py-3.5");
+          navbar.classList.remove("py-5");
+        } else {
+          navbar.classList.remove("bg-beige/85", "backdrop-blur-md", "border-b", "border-espresso/12", "py-3.5");
+          navbar.classList.add("py-5");
+        }
+      }, { passive: true });
+
+      const toggleMobileMenu = (forceState) => {
+        menuOpen = typeof forceState === "boolean" ? forceState : !menuOpen;
+        mobileBtn.setAttribute("aria-expanded", String(menuOpen));
+        if (menuOpen) {
+          mobileDrawer.classList.remove("translate-y-[-100%]");
+          mobileDrawer.classList.add("translate-y-0");
+          bar1.classList.add("rotate-45", "translate-y-[3.5px]", "bg-offwhite");
+          bar2.classList.add("-rotate-45", "-translate-y-[3.5px]", "bg-offwhite");
+          document.body.style.overflow = "hidden";
+        } else {
+          mobileDrawer.classList.add("translate-y-[-100%]");
+          mobileDrawer.classList.remove("translate-y-0");
+          bar1.classList.remove("rotate-45", "translate-y-[3.5px]", "bg-offwhite");
+          bar2.classList.remove("-rotate-45", "-translate-y-[3.5px]", "bg-offwhite");
+          document.body.style.overflow = "";
+        }
+      };
+
+      mobileBtn.addEventListener("click", () => toggleMobileMenu());
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => toggleMobileMenu(false));
+      });
+
+      let currentHeroSlide = 0;
+      const heroImg = document.getElementById("hero-screen-img");
+      const heroTag = document.getElementById("hero-screen-tag");
+      const heroTitle = document.getElementById("hero-screen-title");
+      const heroDots = document.querySelectorAll(".hero-slide-dot");
+
+      const setHeroSlide = (index) => {
+        currentHeroSlide = index;
+        const slide = STUDIO_CONFIG.heroSlides[index];
+        heroImg.style.opacity = "0.35";
+        setTimeout(() => {
+          heroImg.src = slide.image;
+          heroTag.textContent = slide.tag;
+          heroTitle.textContent = slide.title;
+          heroImg.style.opacity = "0.82";
+        }, 240);
+
+        heroDots.forEach((dot, idx) => {
+          if (idx === index) {
+            dot.classList.remove("w-2.5", "bg-offwhite/35");
+            dot.classList.add("w-6", "bg-offwhite");
+          } else {
+            dot.classList.remove("w-6", "bg-offwhite");
+            dot.classList.add("w-2.5", "bg-offwhite/35");
+          }
+        });
+      };
+
+      heroDots.forEach(dot => {
+        dot.addEventListener("click", () => {
+          setHeroSlide(Number(dot.dataset.heroSlide));
+        });
+      });
+
+      setInterval(() => {
+        setHeroSlide((currentHeroSlide + 1) % STUDIO_CONFIG.heroSlides.length);
+      }, 5200);
+
+      const servicesListEl = document.getElementById("services-list");
+      const previewImg = document.getElementById("service-preview-img");
+      const previewNum = document.getElementById("service-preview-num");
+      const previewCaption = document.getElementById("service-preview-caption");
+
+      STUDIO_CONFIG.services.forEach((service, idx) => {
+        const row = document.createElement("article");
+        row.className = `service-row py-8 sm:py-10 px-2 sm:px-5 cursor-pointer group ${idx === 0 ? "is-active" : ""}`;
+        row.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-3">
+            <div class="flex items-baseline gap-4 sm:gap-6">
+              <span class="font-mono text-xs tracking-[0.2em] text-caramel">${service.number}</span>
+              <h3 class="font-serif font-light text-3xl sm:text-4xl lg:text-[2.75rem] text-espresso group-hover:italic transition-all duration-300">
+                ${service.title}
+              </h3>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-widest text-espresso/45 group-hover:text-espresso group-hover:translate-x-1 transition-all">
+              Explore ↗
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-espresso/75 leading-relaxed max-w-2xl sm:pl-11 mb-4">
+            ${service.description}
+          </p>
+
+          <div class="flex flex-wrap gap-2 sm:pl-11">
+            ${service.tags.map(tag => `
+              <span class="text-[11px] font-mono uppercase tracking-wider px-3 py-1 border border-espresso/15 text-espresso/70">
+                ${tag}
+              </span>
+            `).join("")}
+          </div>
+
+          <div class="lg:hidden mt-5 aspect-[16/10] overflow-hidden border border-espresso/15">
+            <img src="${service.image}" alt="${service.title}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        `;
+
+        const activateService = () => {
+          document.querySelectorAll(".service-row").forEach(r => r.classList.remove("is-active"));
+          row.classList.add("is-active");
+          previewImg.src = service.image;
+          previewImg.alt = service.title;
+          previewNum.textContent = service.number;
+          previewCaption.textContent = service.title;
+        };
+
+        row.addEventListener("mouseenter", activateService);
+        row.addEventListener("click", activateService);
+        servicesListEl.appendChild(row);
+      });
+
+      const form = document.getElementById("project-form");
+      const feedback = document.getElementById("form-feedback");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("field-name").value.trim();
+        const email = document.getElementById("field-email").value.trim();
+        const service = document.getElementById("field-service").value;
+        const details = document.getElementById("field-details").value.trim();
+
+        if (!name || !email || !email.includes("@") || !details) {
+          feedback.classList.remove("hidden", "border-espresso/20");
+          feedback.classList.add("border-caramel");
+          feedback.textContent = "Please complete your name, a valid email address, and a brief overview of your project.";
+          return;
+        }
+
+        feedback.classList.remove("hidden", "border-caramel");
+        feedback.classList.add("border-espresso/25");
+        feedback.innerHTML = `
+          <strong class="font-serif text-lg block mb-1">Thank you, ${name}. Your inquiry has been received.</strong>
+          <span>Our producers will review your <em>${service}</em> brief and reach out to <strong>${email}</strong> within one business day.</span>
+        `;
+        form.reset();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menuOpen) {
+          toggleMobileMenu(false);
+        }
+      });
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal-up").forEach(el => revealObserver.observe(el));
+
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".magnetic-btn").forEach(btn => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.16}px, ${y * 0.22}px)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "translate(0, 0)";
+          });
+        });
+      }
+
+      const cursor = document.getElementById("custom-cursor");
+      const cursorLabel = document.getElementById("cursor-label");
+
+      if (window.matchMedia("(pointer: fine)").matches && cursor) {
+        window.addEventListener("mousemove", (e) => {
+          cursor.classList.add("cursor-active");
+          cursor.style.left = `${e.clientX}px`;
+          cursor.style.top = `${e.clientY}px`;
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", () => {
+          cursor.classList.remove("cursor-active");
+        });
+
+        document.querySelectorAll("[data-cursor]").forEach(target => {
+          target.addEventListener("mouseenter", () => {
+            cursor.classList.add("cursor-expanded");
+            cursorLabel.textContent = target.getAttribute("data-cursor") || "";
+          });
+          target.addEventListener("mouseleave", () => {
+            cursor.classList.remove("cursor-expanded");
+            cursorLabel.textContent = "";
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
